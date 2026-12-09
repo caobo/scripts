@@ -18,5 +18,5 @@ if [ ! -d "$GT_ITEM" ]; then
     exit 0
 fi
 
-echo "$GT_ITEM" >> "$GT_LIST"
+echo "$GT_ITEM" >>"$GT_LIST"
 echo "$GT_ITEM is added to the goto list."

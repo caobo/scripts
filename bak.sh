@@ -18,5 +18,5 @@ if grep -q "$DATE" "$BAK_DIR/bak.log" 2>/dev/null; then
 fi
 
 if rsync -azhP --stats --exclude='.git/' "$HOME/Documents" "$BAK_DIR"; then
-    echo "on $DATE: backup completed" >> "$BAK_DIR/bak.log"
+    echo "on $DATE: backup completed" >>"$BAK_DIR/bak.log"
 fi

@@ -46,8 +46,8 @@ setup_xcode() {
 install_zapzsh() {
     info "Installing zap-zsh..."
     if command -v zsh >/dev/null 2>&1; then
-        zsh -c "$(curl -fsSL https://raw.githubusercontent.com/zap-zsh/zap/master/install.zsh) --branch release-v1" \
-            || error "zap-zsh installation failed"
+        zsh -c "$(curl -fsSL https://raw.githubusercontent.com/zap-zsh/zap/master/install.zsh) --branch release-v1" ||
+            error "zap-zsh installation failed"
     else
         error "zsh not found - required for zap-zsh"
     fi
@@ -59,8 +59,8 @@ setup_brew() {
     BREW_PREFIX="/opt/homebrew"
 
     if ! command -v brew >/dev/null 2>&1; then
-        /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)" \
-            || error "Homebrew installation failed"
+        /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)" ||
+            error "Homebrew installation failed"
 
         # Add Homebrew to PATH
         eval "$($BREW_PREFIX/bin/brew shellenv)"
@@ -105,13 +105,13 @@ install_packages() {
     info "Installing Homebrew packages..."
     brew tap homebrew/cask-fonts
     brew tap homebrew/cask-versions
-    
+
     if [ -f "$BREW_FORMULAS" ]; then
         xargs brew install <"$BREW_FORMULAS" || error "Package installation failed"
     else
         error "Brew formulas file not found at $BREW_FORMULAS"
     fi
-    
+
     brew cleanup
 }
 
@@ -133,10 +133,10 @@ setup_rime() {
 configure_sudoers() {
     info "Configuring sudo permissions..."
     sudoers_line="bo ALL = (ALL) NOPASSWD: /Library/TeX/texbin/tlmgr"
-    
+
     if ! sudo grep -qxF "$sudoers_line" /etc/sudoers; then
-        echo "$sudoers_line" | sudo tee -a /etc/sudoers >/dev/null \
-            || error "Failed to update sudoers"
+        echo "$sudoers_line" | sudo tee -a /etc/sudoers >/dev/null ||
+            error "Failed to update sudoers"
         info "Added tlmgr permission to sudoers"
     else
         info "tlmgr permission already exists in sudoers"

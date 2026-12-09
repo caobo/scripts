@@ -16,7 +16,7 @@ info_message() {
 update_homebrew() {
     info_message "Checking Homebrew updates..."
 
-    brew update > /dev/null || {
+    brew update >/dev/null || {
         info_message "Failed to update Homebrew"
         return 1
     }
@@ -43,8 +43,8 @@ update_texlive() {
 
 # Main execution
 main() {
-    update_homebrew || true  # Continue even if Homebrew fails
-    update_texlive || true   # Continue even if TeX Live fails
+    update_homebrew || true # Continue even if Homebrew fails
+    update_texlive || true  # Continue even if TeX Live fails
 
     # Final status
     printf "\n%s\n" "+-------------------------------------+"
